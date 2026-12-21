@@ -1,0 +1,162 @@
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct umn {
+	void* key;
+	void* value;
+};
+
+typedef struct umap {
+	umn** nodes;
+	int cap;
+	int hash_count;
+	float grow_threshold;
+
+	//TODO: Do function ptrs need to be freed?
+	size_t(*hashfunc)(void*);
+	void(*free_key)(void*);
+	void(*free_data)(void*);
+	int(*key_comp)(void*, void*)
+};
+
+void
+rehash_node(umn* node,
+	umn** nodes, int size
+){
+	int index = umap->hashfunc(node->key, size);
+	while(nodes[index] != NULL){
+		index += 1;
+	}
+	nodes[index] = node;
+}
+
+void
+free_node(umap* umap, umn* n){
+	umap->free_key(n->key);
+	umap->free_data(n->data);
+	free(n);
+	n = NULL;
+}
+
+void
+grow_umap(umap* umap){
+	int new_size = umap->cap*2;
+	umn** new_nodes = xcalloc(new_size, sizeof(umn*));
+
+	for(int b = 0; b < umap->cap; b++){
+		if( NULL != umap->nodes[b] ){
+			rehash_node(umap->nodes[b], new_nodes, new_size);
+		}
+	}
+			
+	free(umap->nodes);
+	umap->nodes = new_nodes;
+	umap->cap = new_size;
+}
+
+void
+rehash_col_sequence(umap* umap, void* key, int i){
+	while(++i < umap->cap){
+		if(umap->nodes[i] == NULL){
+			return;
+		} else if( 0 != umap->key_comp(key, umap->nodes[i]->key, sizeof(*key)) ){
+			return;
+		}
+		umap->nodes[i-1] = umap->nodes[i];
+		umap->nodes[i] = NULL;
+	}
+}
+
+void
+umap_insert(umap* umap, void* key, void* data){
+
+	umn* new_node = xmalloc(sizeof(*new_node));
+
+	new_node->key = key;
+	new_node->value = data;
+
+	int i = umap->hashfunc(key);
+	while(umap->nodes[i] != NULL){
+		i += 1;
+	}
+	
+	umap->nodes[i] = new_node;
+}
+
+void
+umap_remove(umap* umap, void* key){
+	int i = umap->hashfunc(key);
+	while( 0 != umap->key_comp(umap->nodes[i]->key, key, sizeof(*key)) ){
+		if( ++i >= umap->capacity || umap->nodes[i] == NULL ){
+			return NULL;
+		}
+	}
+	void* key = umap->nodes[i]->key;
+	free_node(umap->nodes[i]);
+	rehash_col_sequence(umap, key, i);
+}		
+
+umn*
+umap_find(umap* umap, void* key){
+	int i = umap->hashfunc(key);
+	if(umap->nodes[i] == NULL){
+		return NULL;
+	}
+	while( 0 != memcmp(umap->nodes[i]->key, key, sizeof(*key)) ){
+		if(umap->nodes[++i] == NULL || i >= umap->capacity){
+			return NULL;
+		}
+	}
+	return umap->nodes[i];
+}
+
+umap*
+baselevel_crt_umap(
+	int cap,
+	float threshold,
+	size_t(*hash)(void*),
+	void(*key_free)(void*),
+	void(*data_free)(void*),
+	int(*key_cmp)(void*, void*)
+){
+	umap* umap = xcalloc(1, sizeof(umap));
+	umap->cap = cap;
+	umap->grow_threshold = threshold;
+
+	umap->hashfunc = hash;
+	umap->free_key = key_free;
+	umap->free_data = data_free;
+	umap->key_comp = key_cmp;
+
+	umap->nodes = xcalloc(cap, sizeof(umn*));
+
+	return umap;
+}
+
+umap*
+create_umap_default(
+	int cap,
+	float threshold,
+	size_t(*hash)(void*),
+){
+	return baselevel_crt_umap(
+		cap,
+		threshold,
+		hash,
+		free,
+		free,
+		memcmp
+	);
+}
+
+void
+destroy_umap(umap* umap){
+	for(int b = 0; b < umap->cap; b++){
+		if(umap->nodes[b] != NULL){
+			free_node(umap, umap->nodes[b]);
+		}
+	}
+	free(umap->nodes);
+	free(umap);
+}
+
