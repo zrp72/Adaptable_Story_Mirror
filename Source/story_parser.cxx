@@ -117,6 +117,8 @@ int
 gfss_tsc(tFILE* f, struct zstring* string, const char* end){
 	int c;
 	while(EOF != (c = tfgetc(f))){
+		c = tolower(c); //Note: all text that shouldnt be case-insensitive 
+						//is parsed through fread_glyphtext
 		if(list_contains_c(end, c)){
 			break;
 		}
@@ -219,7 +221,7 @@ check_default(tFILE* f){
 	const char* d = "default";	
 	char buffer[8] = {0};
 	int i = 0;
-	while( i < 7 && (buffer[i] = tfgetc(f)) == d[i] ){
+	while( i < 7 && ( buffer[i] = tolower(tfgetc(f)) ) == d[i] ){
 		i += 1;
 	}
 
@@ -238,7 +240,7 @@ parse_sv_changes(tFILE* f, parse_rundata* prd, sv_changes* svc, const char* ends
 	
 	int c;
 	if(check_default(f)){
-		c = ffind_c(f, ends);
+		c = tolower(ffind_c(f, ends));
 		(void)tfgetc(f);
 		goto no_changes;
 	}
@@ -249,7 +251,7 @@ parse_sv_changes(tFILE* f, parse_rundata* prd, sv_changes* svc, const char* ends
 	dynamic_mappend(&e, ends);
 
 	struct zstring cdg = get_string(8);
-	while( EOF != (c = fmove_pw(f)) ){
+	while( EOF != ( c = tolower(fmove_pw(f)) ) ){
 		if( list_contains_c(ends, c) ){
 			(void)tfgetc(f);
 			break;
@@ -332,7 +334,7 @@ parse_nexus(tFILE* f, parse_rundata* prd, story* s){
 
 	int c;
 	struct exit_group eg = get_ext_grp();
-	while( EOF != (c = fmove_pw(f)) ){
+	while( EOF != ( c = tolower(fmove_pw(f)) ) ){
 		if(c == ']'){ break; }
 		if(']' == parse_sv_changes(f, prd, &eg.conds, ":]")){ break; }
 
@@ -609,7 +611,7 @@ parse_story_file(const char* filepath, char* start_chapter){
 	sv_changes option_conds;
 
 	int c;
-	while( EOF != (c = tfgetc(f)) ){
+	while( EOF != (c = tolower(tfgetc(f)) )){
 		if(isspace(c)||c == '_'||c == '|'){
 			continue;
 		}
