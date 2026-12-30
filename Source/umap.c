@@ -12,11 +12,10 @@ struct umap {
 	int hash_count;
 	float grow_threshold;
 
-	//TODO: Do function ptrs need to be freed?
 	size_t(*hashfunc)(void*);
 	void(*free_key)(void*);
 	void(*free_data)(void*);
-	int(*key_comp)(void*, void*)
+	int(*key_comp)(void*, void*);
 };
 
 void
