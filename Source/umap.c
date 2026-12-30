@@ -1,6 +1,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "xmem.h"
+
 typedef struct umn {
 	void* key;
 	void* value;
