@@ -92,7 +92,6 @@ umap_remove(struct umap* umap, void* key){
 			return;
 		}
 	}
-	void* key = umap->nodes[i]->key;
 	free_node(umap->nodes[i]);
 	rehash_col_sequence(umap, key, i);
 }		
