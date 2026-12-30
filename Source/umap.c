@@ -98,7 +98,7 @@ umap_remove(struct umap* umap, void* key){
 
 void*
 umap_find(struct umap* umap, void* key){
-	int i = umap->hashfunc(key);
+	int i = umap->hashfunc(key, umap->cap);
 	if(umap->nodes[i] == NULL){
 		return NULL;
 	}
