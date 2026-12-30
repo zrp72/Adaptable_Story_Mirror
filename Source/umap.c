@@ -110,6 +110,11 @@ umap_find(umap* umap, void* key){
 	return umap->nodes[i]->value;
 }
 
+void*
+umap_at(umap* umap, int i){
+	return umap->nodes[i]->value;
+}
+
 umap*
 baselevel_crt_umap(
 	int cap,

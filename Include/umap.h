@@ -17,7 +17,7 @@ void rehash_col_sequence(umap*, void* key, int index);
 void umap_insert(umap*, void* key, void* data);
 void umap_remove(umap*, void* key);
 void* umap_find(umap*, void* key);
-
+void* umap_at(umap*, int index);
 
 umap* baselevel_crt_umap(
 	int cap,
