@@ -96,7 +96,7 @@ umap_remove(umap* umap, void* key){
 	rehash_col_sequence(umap, key, i);
 }		
 
-umn*
+void*
 umap_find(umap* umap, void* key){
 	int i = umap->hashfunc(key);
 	if(umap->nodes[i] == NULL){
@@ -107,7 +107,7 @@ umap_find(umap* umap, void* key){
 			return NULL;
 		}
 	}
-	return umap->nodes[i];
+	return umap->nodes[i]->value;
 }
 
 umap*
