@@ -5,7 +5,7 @@
 //use, and are only placed here for organizational purposes
 
 //typedef struct umn;
-typedef struct umap;
+struct umap;
 
 /*
 void rehash_node(umn*, umn** nodes, int size);
