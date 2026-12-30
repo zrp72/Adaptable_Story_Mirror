@@ -76,7 +76,7 @@ umap_insert(struct umap* umap, void* key, void* data){
 	new_node->key = key;
 	new_node->value = data;
 
-	int i = umap->hashfunc(key);
+	int i = umap->hashfunc(key, umap->cap);
 	while(umap->nodes[i] != NULL){
 		i += 1;
 	}
@@ -86,7 +86,7 @@ umap_insert(struct umap* umap, void* key, void* data){
 
 void
 umap_remove(struct umap* umap, void* key){
-	int i = umap->hashfunc(key);
+	int i = umap->hashfunc(key, umap->cap);
 	while( 0 != umap->key_comp(umap->nodes[i]->key, key, sizeof(*key)) ){
 		if( ++i >= umap->capacity || umap->nodes[i] == NULL ){
 			return NULL;
