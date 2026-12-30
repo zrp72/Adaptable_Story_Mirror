@@ -12,17 +12,17 @@ struct umap {
 	int hash_count;
 	float grow_threshold;
 
-	size_t(*hashfunc)(void*);
+	size_t(*hashfunc)(void*, size_t);
 	void(*free_key)(void*);
 	void(*free_data)(void*);
 	int(*key_comp)(void*, void*);
 };
 
 void
-rehash_node(umn* node,
+rehash_node(umn* node, size_t(*hashfunc)(void*, size_t),
 	umn** nodes, int size
 ){
-	int index = umap->hashfunc(node->key, size);
+	int index = hashfunc(node->key, size);
 	while(nodes[index] != NULL){
 		index += 1;
 	}
@@ -44,7 +44,7 @@ grow_umap(umap* umap){
 
 	for(int b = 0; b < umap->cap; b++){
 		if( NULL != umap->nodes[b] ){
-			rehash_node(umap->nodes[b], new_nodes, new_size);
+			rehash_node(umap->nodes[b], umap->hashfunc, new_nodes, new_size);
 		}
 	}
 			
