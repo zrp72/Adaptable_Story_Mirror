@@ -88,7 +88,7 @@ void
 umap_remove(struct umap* umap, void* key){
 	int i = umap->hashfunc(key, umap->cap);
 	while( 0 != umap->key_comp(umap->nodes[i]->key, key, sizeof(*key)) ){
-		if( ++i >= umap->capacity || umap->nodes[i] == NULL ){
+		if( ++i >= umap->cap || umap->nodes[i] == NULL ){
 			return NULL;
 		}
 	}
