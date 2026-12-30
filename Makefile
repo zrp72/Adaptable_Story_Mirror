@@ -9,7 +9,8 @@ obj_files = \
 	Source/glyphtext.o \
 	Source/launch.o \
 	Source/progress_story.o \
-	Source/utils.o
+	Source/utils.o \
+	Source/umap.o
 
 CXXFLAGS = -std=c++20
 CPPFLAGS = \
