@@ -138,7 +138,7 @@ baselevel_crt_umap(
 	return umap;
 }
 
-umap*
+struct umap*
 create_umap_default(
 	int cap,
 	float threshold,
