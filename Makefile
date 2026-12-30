@@ -10,7 +10,8 @@ obj_files = \
 	Source/launch.o \
 	Source/progress_story.o \
 	Source/utils.o \
-	Source/umap.o
+	Source/umap.o \
+	Source/xmem.o
 
 CXXFLAGS = -std=c++20
 CPPFLAGS = \
