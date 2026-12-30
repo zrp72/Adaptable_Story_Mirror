@@ -32,7 +32,7 @@ rehash_node(umn* node, size_t(*hashfunc)(void*, size_t),
 void
 free_node(struct umap* umap, umn* n){
 	umap->free_key(n->key);
-	umap->free_data(n->data);
+	umap->free_data(n->value);
 	free(n);
 	n = NULL;
 }
