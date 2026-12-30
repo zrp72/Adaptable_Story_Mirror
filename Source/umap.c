@@ -4,9 +4,9 @@
 typedef struct umn {
 	void* key;
 	void* value;
-};
+} umn;
 
-typedef struct umap {
+struct umap {
 	umn** nodes;
 	int cap;
 	int hash_count;
