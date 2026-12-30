@@ -103,7 +103,7 @@ umap_find(struct umap* umap, void* key){
 		return NULL;
 	}
 	while( 0 != memcmp(umap->nodes[i]->key, key, sizeof(*key)) ){
-		if(umap->nodes[++i] == NULL || i >= umap->capacity){
+		if(umap->nodes[++i] == NULL || i >= umap->cap){
 			return NULL;
 		}
 	}
