@@ -30,7 +30,7 @@ rehash_node(umn* node, size_t(*hashfunc)(void*, size_t),
 }
 
 void
-free_node(umap* umap, umn* n){
+free_node(struct umap* umap, umn* n){
 	umap->free_key(n->key);
 	umap->free_data(n->data);
 	free(n);
@@ -38,7 +38,7 @@ free_node(umap* umap, umn* n){
 }
 
 void
-grow_umap(umap* umap){
+grow_umap(struct umap* umap){
 	int new_size = umap->cap*2;
 	umn** new_nodes = xcalloc(new_size, sizeof(umn*));
 
@@ -54,7 +54,7 @@ grow_umap(umap* umap){
 }
 
 void
-rehash_col_sequence(umap* umap, void* key, int i){
+rehash_col_sequence(struct umap* umap, void* key, int i){
 	while(++i < umap->cap){
 		if(umap->nodes[i] == NULL){
 			return;
@@ -67,7 +67,7 @@ rehash_col_sequence(umap* umap, void* key, int i){
 }
 
 void
-umap_insert(umap* umap, void* key, void* data){
+umap_insert(struct umap* umap, void* key, void* data){
 
 	umn* new_node = xmalloc(sizeof(*new_node));
 
@@ -83,7 +83,7 @@ umap_insert(umap* umap, void* key, void* data){
 }
 
 void
-umap_remove(umap* umap, void* key){
+umap_remove(struct umap* umap, void* key){
 	int i = umap->hashfunc(key);
 	while( 0 != umap->key_comp(umap->nodes[i]->key, key, sizeof(*key)) ){
 		if( ++i >= umap->capacity || umap->nodes[i] == NULL ){
@@ -96,7 +96,7 @@ umap_remove(umap* umap, void* key){
 }		
 
 void*
-umap_find(umap* umap, void* key){
+umap_find(struct umap* umap, void* key){
 	int i = umap->hashfunc(key);
 	if(umap->nodes[i] == NULL){
 		return NULL;
@@ -110,7 +110,7 @@ umap_find(umap* umap, void* key){
 }
 
 void*
-umap_at(umap* umap, int i){
+umap_at(struct umap* umap, int i){
 	return umap->nodes[i]->value;
 }
 
@@ -123,7 +123,7 @@ baselevel_crt_umap(
 	void(*data_free)(void*),
 	int(*key_cmp)(void*, void*)
 ){
-	umap* umap = xcalloc(1, sizeof(umap));
+	struct umap* umap = xcalloc(1, sizeof(umap));
 	umap->cap = cap;
 	umap->grow_threshold = threshold;
 
@@ -154,7 +154,7 @@ create_umap_default(
 }
 
 void
-destroy_umap(umap* umap){
+destroy_umap(struct umap* umap){
 	for(int b = 0; b < umap->cap; b++){
 		if(umap->nodes[b] != NULL){
 			free_node(umap, umap->nodes[b]);
