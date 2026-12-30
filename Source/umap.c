@@ -142,7 +142,7 @@ struct umap*
 create_umap_default(
 	int cap,
 	float threshold,
-	size_t(*hash)(void*, size_t),
+	size_t(*hash)(void*, size_t)
 ){
 	return baselevel_crt_umap(
 		cap,
