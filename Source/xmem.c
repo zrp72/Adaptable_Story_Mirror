@@ -1,5 +1,8 @@
 #include "xmem.h"
 
+#include <stdlib.h>
+#include <stdio.h>
+
 void*
 xmalloc(size_t bytes){
 	void* m = malloc(bytes);
