@@ -17,7 +17,7 @@ struct umap {
 	size_t(*hashfunc)(void*, size_t);
 	void(*free_key)(void*);
 	void(*free_data)(void*);
-	int(*key_comp)(void*, void*);
+	int(*key_comp)(void*, void*, size_t);
 };
 
 void
@@ -123,7 +123,7 @@ baselevel_crt_umap(
 	size_t(*hash)(void*),
 	void(*key_free)(void*),
 	void(*data_free)(void*),
-	int(*key_cmp)(void*, void*)
+	int(*key_cmp)(void*, void*, size_t)
 ){
 	struct umap* umap = xcalloc(1, sizeof(umap));
 	umap->cap = cap;
