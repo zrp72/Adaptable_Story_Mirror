@@ -115,7 +115,7 @@ umap_at(struct umap* umap, int i){
 	return umap->nodes[i]->value;
 }
 
-umap*
+struct umap*
 baselevel_crt_umap(
 	int cap,
 	float threshold,
