@@ -57,14 +57,17 @@ grow_umap(struct umap* umap){
 
 void
 rehash_col_sequence(struct umap* umap, void* key, int i){
+	int hash = umap->hashfunc(key, umap->cap);
+	int a = i;
 	while(++i < umap->cap){
 		if(umap->nodes[i] == NULL){
 			return;
-		} else if( 0 != umap->key_comp(key, umap->nodes[i]->key, sizeof(*key)) ){
-			return;
+		} else if ( hash != umap->hashfunc(umap->nodes[i]->key, umap->cap) ){
+			continue;
 		}
-		umap->nodes[i-1] = umap->nodes[i];
+		umap->nodes[a] = umap->nodes[i];
 		umap->nodes[i] = NULL;
+		a = i;
 	}
 }
 
