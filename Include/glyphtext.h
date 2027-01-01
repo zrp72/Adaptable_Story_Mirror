@@ -45,6 +45,7 @@ class glyph {
 
 size_t glyph_hash(void* glyph, size_t umap_cap);
 void glyph_free(void*);
+int glyph_compare(const void*, const void*);
 
 class glyph_hash {
 	public:

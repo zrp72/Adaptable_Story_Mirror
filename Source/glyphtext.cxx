@@ -1,6 +1,36 @@
 #include "glyphtext.h"
 #define debug(x) std::cout << x
 
+size_t glyph_hash(void* glyph, size_t umap_cap){
+	size_t u = glyph.unicode;
+	size_t r = glyph.style.color.r << 1;
+	size_t g = glyph.style.color.g * 5;
+	size_t b = glyph.style.color.b / 30;
+	size_t a = glyph.style.color.a + 44;
+	size_t bi = glyph.style.bold + glyph.style.italic * 2;
+	size_t s = glyph.style.size >> 1;
+	return (u + r + g + b + a + bi + s) % umap_cap;
+}
+
+void
+glyph_free(void* g){
+	return;
+}
+
+int
+glyph_compare(const void* g1, const void* g2){
+	if(g1->unicode != g2->unicode){return 1;}
+	if(g1->style.font != g2->style.font){return 1;}
+	if(g1->style.color.r != g2->style.color.r){return 1;}
+	if(g1->style.color.g != g2->style.color.g){return 1;}
+	if(g1->style.color.b != g2->style.color.b){return 1;}
+	if(g1->style.color.a != g2->style.color.a){return 1;}
+	if(g1->style.bold != g2->style.bold){return 1;}
+	if(g1->style.italic != g2->style.italic){return 1;}
+	if(g1->style.size != g2->style.size){return 1;}
+	return 0;
+}
+
 bool glyph::operator==(const glyph& other) const{
 	if(unicode != other.unicode){return false;}
 	if(style.font != other.style.font){return false;}
@@ -469,4 +499,4 @@ glyphtext::refresh_layout(std::unordered_map<glyph, rasterized_glyph, glyph_hash
 
 	this->height = lowest_point;
 }
-
+https://www.youtube.com/shorts/6XZ-cnhAiWI
