@@ -17,7 +17,7 @@ struct umap {
 	size_t(*hashfunc)(void*, size_t);
 	void(*free_key)(void*);
 	void(*free_data)(void*);
-	int(*key_comp)(const void*, const void*, size_t);
+	int(*key_comp)(const void*, const void*);
 };
 
 void
@@ -90,7 +90,7 @@ umap_insert(struct umap* umap, void* key, void* data){
 void
 umap_remove(struct umap* umap, void* key){
 	int i = umap->hashfunc(key, umap->cap);
-	while( 0 != umap->key_comp(umap->nodes[i]->key, key, sizeof(*key)) ){
+	while( 0 != umap->key_comp(key, umap->nodes[i]->key) ){
 		if( ++i >= umap->cap || umap->nodes[i] == NULL ){
 			return;
 		}
@@ -105,7 +105,7 @@ umap_find(struct umap* umap, void* key){
 	if(umap->nodes[i] == NULL){
 		return NULL;
 	}
-	while( 0 != umap->key_comp(umap->nodes[i]->key, key, sizeof(*key)) ){
+	while( 0 != umap->key_comp(key, umap->nodes[i]->key) ){
 		if(++i >= umap->cap || umap->nodes[i] == NULL){
 			return NULL;
 		}
@@ -125,7 +125,7 @@ baselevel_crt_umap(
 	size_t(*hash)(void*, size_t),
 	void(*key_free)(void*),
 	void(*data_free)(void*),
-	int(*key_cmp)(const void*, const void*, size_t)
+	int(*key_cmp)(const void*, const void*)
 ){
 	struct umap* umap = xcalloc(1, sizeof(umap));
 	umap->cap = cap;
@@ -141,6 +141,11 @@ baselevel_crt_umap(
 	return umap;
 }
 
+int
+default_cmp(const void* p1, const void* p2){
+	return memcmp(p1, p2, sizeof(*p1);
+}
+
 struct umap*
 create_umap_default(
 	int cap,
@@ -153,7 +158,7 @@ create_umap_default(
 		hash,
 		free,
 		free,
-		memcmp
+		default_cmp
 	);
 }
 
