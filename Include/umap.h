@@ -19,13 +19,13 @@ void umap_remove(umap*, void* key);
 void* umap_find(umap*, void* key);
 void* umap_at(umap*, int index);
 
-umap* baselevel_crt_umap(
+struct umap* baselevel_crt_umap(
 	int cap,
 	float threshold,
 	size_t(*hash)(void*, size_t),
 	void(*key_free)(void*),
 	void(*data_free)(void*),
-	int(*key_cmp)(void*, void*)
+	int(*key_cmp)(const void*, const void*, size_t)
 );
 
 //Relies on base free() for key and data freeing

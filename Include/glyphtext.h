@@ -43,6 +43,9 @@ class glyph {
 	bool operator<(const glyph&) const;
 };
 
+size_t glyph_hash(void* glyph, size_t umap_cap);
+void glyph_free(void*);
+
 class glyph_hash {
 	public:
 	size_t operator()(const glyph&) const;
