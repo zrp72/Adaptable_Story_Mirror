@@ -1,7 +1,8 @@
 #include "glyphtext.h"
 #define debug(x) std::cout << x
 
-size_t glyph_hash(void* glyph, size_t umap_cap){
+size_t 
+umap_glyph_hash(void* glyph, size_t umap_cap){
 	glyph* g = static_cast<glyph*>glyph;
 	size_t u = g->unicode;
 	size_t r = g->style.color.r << 1;
