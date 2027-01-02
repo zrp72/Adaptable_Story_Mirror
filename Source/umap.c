@@ -147,7 +147,7 @@ baselevel_crt_umap(
 
 int
 default_cmp(const void* p1, const void* p2){
-	return memcmp(p1, p2, sizeof(*p1);
+	return memcmp(p1, p2, sizeof(*p1));
 }
 
 struct umap*
