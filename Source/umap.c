@@ -146,8 +146,8 @@ baselevel_crt_umap(
 }
 
 int
-umap_size(struct umap*){
-	return umap->hash_count;
+umap_size(struct umap* um){
+	return um->hash_count;
 }
 
 int
