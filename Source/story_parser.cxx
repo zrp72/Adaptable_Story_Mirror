@@ -483,9 +483,11 @@ fread_glyphtext(
 						glyph nl('\n', s.glyph);
 						cntr->glyphs.push_back(nl);
 						if( NULL == umap_find(used_glyphs, &nl) ){
+							glyph* nlp = static_cast<glyph*>(xmalloc(sizeof nl));
+							*nlp = nl;
 							bool* t = static_cast<bool*>(xmalloc(sizeof *t));
 							*t = true;
-							umap_insert(used_glyphs, nl, t);
+							umap_insert(used_glyphs, nlp, t);
 						}
 					}
 					break;
@@ -495,10 +497,12 @@ fread_glyphtext(
 		glyph g;
 		g.unicode = c;
 		g.style = s.glyph;
-		if( NULL == umap_find(used_glyphs, g) ){
+		if( NULL == umap_find(used_glyphs, &g) ){
+			glyph* gp = static_cast<glyph*>( xmalloc(sizeof g) );
+			*gp = g;
 			bool* t = static_cast<bool*>(xmalloc(sizeof *t));
 			*t = true;
-			umap_insert(used_glyphs, nl, t);
+			umap_insert(used_glyphs, gp, t);
 		}
 		cntr->glyphs.push_back(g);
 	}
