@@ -41,7 +41,7 @@ int default_cmp(const void*, const void*);
 umap* create_umap_default(
 	int cap,
 	float threshold,
-	size_t(*hash)(void*),
+	size_t(*hash)(void*)
 );
 
 void destroy_umap(umap*);
