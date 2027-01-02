@@ -446,6 +446,7 @@ int
 fread_glyphtext(
 	tFILE* f,
 	glyphtext* cntr, struct parse_rundata s,
+	struct umap* used_glyphs,
 	const char* ends
 ){
 	//ALWAYS PLACE DOUBLE NEWLINE AT THE BEGINNING OF THE ENDS PARAMETER
@@ -479,7 +480,12 @@ fread_glyphtext(
 					if( 0 != strncmp(change.text, "nwln", 4) ){
 						update_styling(&s, &change);
 					} else {
-						cntr->glyphs.push_back(glyph('\n', s.glyph));
+						glyph nl('\n', s.glyph);
+						cntr->glyphs.push_back(nl);
+						if( NULL == umap_find(used_glyphs, &nl) ){
+							t = xmalloc(sizeof bool);
+							umap_insert(used_glyphs, nl, *t = true);
+						}
 					}
 					break;
 				}
@@ -488,6 +494,10 @@ fread_glyphtext(
 		glyph g;
 		g.unicode = c;
 		g.style = s.glyph;
+		if( NULL == umap_find(used_glyphs, g) ){
+			void* t = xmalloc(sizeof(bool));
+			umap_insert(used_glyphs, g, *t = true);
+		}
 		cntr->glyphs.push_back(g);
 	}
 	return c;
@@ -529,10 +539,6 @@ parse_option(
 
 	fread_glyphtext(f, &o->prompt, *prd, "\n");
 	o->prompt.alignment = GLYPHTEXT_ALIGN_CENTER;
-
-	s->used_glyphs.insert(s->used_glyphs.end(),
-		o->prompt.glyphs.begin(), o->prompt.glyphs.end()
-	);
 
 	if( !s->tag_map.contains(base) ){
 		fprintf(stderr, "Attempted to attach option to undeclared paragraph: \"%s\"\n", base.text);
@@ -580,10 +586,6 @@ parse_paragraph(
 	fread_glyphtext(f, &p->text, *prd, "\n\n");
 	p->text.alignment = GLYPHTEXT_ALIGN_JUSTIFY;
 
-	s->used_glyphs.insert(s->used_glyphs.end(),
-		p->text.glyphs.begin(), p->text.glyphs.end()
-	);
-
 	if(s->tag_map.contains(name)){
 		fprintf(stderr, "Attempted to store paragraph with a name already reserved by another location: \"%s\"\n", name.text);
 		exit(1);
@@ -606,6 +608,14 @@ parse_story_file(const char* filepath, char* start_chapter){
 	tFILE* f = tfopen(filepath, "r");
 
 	struct story* story = new struct story();
+	story->used_glyphs = baselevel_crt_umap(
+		16, /*cap*/ 
+		.5, /*grow_threshold*/ 
+		umap_glyph_hash,
+		free_glyph,
+		free,
+		glyph_equal
+	);
 
 	struct parse_rundata prd;
 	sv_changes option_conds;
