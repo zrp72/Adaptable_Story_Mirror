@@ -9,6 +9,8 @@
 #include <SDL3/SDL.h>
 #include <SDL3_ttf/SDL_ttf.h>
 
+#include "utils.h"
+
 #define GLYPHTEXT_ALIGN_CENTER 0
 #define GLYPHTEXT_ALIGN_LEFT 1
 #define GLYPHTEXT_ALIGN_RIGHT 2

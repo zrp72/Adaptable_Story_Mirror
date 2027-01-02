@@ -1,5 +1,4 @@
 #include "glyphtext.h"
-#define debug(x) std::cout << x
 
 size_t 
 umap_glyph_hash(void* gp, size_t umap_cap){
