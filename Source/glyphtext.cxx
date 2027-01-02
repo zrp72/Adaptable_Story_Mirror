@@ -232,7 +232,7 @@ rasterize_glyph_atlas(std::filesystem::path directory, struct umap* glyphs,
 		rg.ascent = TTF_GetFontAscent(font);
 		if(TTF_GetFontKerning(font)){
 			int gi = 0;
-			while(glyph_index < umap->hash_count){
+			while(glyph_index < glyphs->hash_count){
 				glyph* gl = static_cast<glyph*>( umap_at(glyphs, gi) );
 				glyph& g = *gl;
 				if(!rg.kerning.contains(g.unicode) && TTF_FontHasGlyph(font, g.unicode)){
