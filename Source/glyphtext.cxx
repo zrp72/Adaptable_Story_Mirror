@@ -180,8 +180,8 @@ rasterize_glyph_atlas(std::filesystem::path directory, struct umap* glyphs,
 
 	int glyph_index = 0;
 	while(glyph_index < glyphs->hash_count){
-		glyph* g = static_cast<glyph*>( umap_at(glyphs, glyph_index) );
-		glyph glyph = *g;
+		glyph* gp = static_cast<glyph*>( umap_at(glyphs, glyph_index) );
+		glyph glyph = *gp;
 		debug("Printing glyph " << glyph_index << ", \"" << (char)glyph.unicode << "\" ");
 
 		if(!cached_fonts.contains(glyph.style.font)){
