@@ -181,11 +181,11 @@ rasterize_glyph_atlas(std::filesystem::path directory, struct umap* glyphs,
 	int glyph_index = 0;
 	while(glyph_index < glyphs->hash_count){
 		glyph* gp = static_cast<glyph*>( umap_at(glyphs, glyph_index) );
-		glyph glyph = *gp;
-		debug("Printing glyph " << glyph_index << ", \"" << (char)glyph.unicode << "\" ");
+		glyph& active_glyph = *gp;
+		debug("Printing glyph " << glyph_index << ", \"" << (char)active_glyph.unicode << "\" ");
 
-		if(!cached_fonts.contains(glyph.style.font)){
-			std::filesystem::path path(glyph.style.font);
+		if(!cached_fonts.contains(active_glyph.style.font)){
+			std::filesystem::path path(active_glyph.style.font);
 			if(!path.has_extension()){
 				path += ".ttf";
 			}else if(path.extension() != ".ttf"){
@@ -194,25 +194,25 @@ rasterize_glyph_atlas(std::filesystem::path directory, struct umap* glyphs,
 			}
 			
 			if(!std::filesystem::exists(path)){
-				debug("Cannot find font file \"" << glyph.style.font << "\".\n");
+				debug("Cannot find font file \"" << active_glyph.style.font << "\".\n");
 				continue;
 			}
 
 			TTF_Font* font = TTF_OpenFont(path.string().data(), 24);
 			TTF_SetFontKerning(font, true);
-			cached_fonts.emplace(glyph.style.font, font);
+			cached_fonts.emplace(active_glyph.style.font, font);
 		}
 
-		TTF_Font* font = cached_fonts.at(glyph.style.font);
-		if(glyph.style.bold){TTF_SetFontStyle(font, TTF_STYLE_BOLD);}
-		if(glyph.style.italic){TTF_SetFontStyle(font, TTF_STYLE_ITALIC);}
-		if(glyph.style.bold && glyph.style.italic){TTF_SetFontStyle(font, TTF_STYLE_BOLD | TTF_STYLE_ITALIC);}
-		TTF_SetFontSize(font, glyph.style.size);
-		if(!TTF_FontHasGlyph(font, glyph.unicode)){
-			debug("Font \"" << glyph.style.font << "\" does not contain glyph: " << char(glyph.unicode) << '\n');
+		TTF_Font* font = cached_fonts.at(active_glyph.style.font);
+		if(active_glyph.style.bold){TTF_SetFontStyle(font, TTF_STYLE_BOLD);}
+		if(active_glyph.style.italic){TTF_SetFontStyle(font, TTF_STYLE_ITALIC);}
+		if(active_glyph.style.bold && active_glyph.style.italic){TTF_SetFontStyle(font, TTF_STYLE_BOLD | TTF_STYLE_ITALIC);}
+		TTF_SetFontSize(font, active_glyph.style.size);
+		if(!TTF_FontHasGlyph(font, active_glyph.unicode)){
+			debug("Font \"" << active_glyph.style.font << "\" does not contain glyph: " << char(active_glyph.unicode) << '\n');
 			continue;
 		}
-		SDL_Surface* g = TTF_RenderGlyph_Blended(font, glyph.unicode, glyph.style.color);
+		SDL_Surface* g = TTF_RenderGlyph_Blended(font, active_glyph.unicode, active_glyph.style.color);
 		TTF_SetFontStyle(font, TTF_STYLE_NORMAL);
 
 		if(g == nullptr){
@@ -221,7 +221,7 @@ rasterize_glyph_atlas(std::filesystem::path directory, struct umap* glyphs,
 		}
 
 		rasterized_glyph rg{};
-		TTF_GetGlyphMetrics(font, glyph.unicode,
+		TTF_GetGlyphMetrics(font, active_glyph.unicode,
 			&rg.min_x,
 			&rg.max_x,
 			&rg.min_y,
@@ -237,7 +237,7 @@ rasterize_glyph_atlas(std::filesystem::path directory, struct umap* glyphs,
 				glyph& g = *gl;
 				if(!rg.kerning.contains(g.unicode) && TTF_FontHasGlyph(font, g.unicode)){
 					int kerning;
-					TTF_GetGlyphKerning(font, g.unicode, glyph.unicode, &kerning);
+					TTF_GetGlyphKerning(font, g.unicode, active_glyph.unicode, &kerning);
 					if(kerning != 0){
 						rg.kerning.emplace(g.unicode, kerning);
 					}
@@ -245,7 +245,7 @@ rasterize_glyph_atlas(std::filesystem::path directory, struct umap* glyphs,
 				gi += 1;
 			}
 		}else{
-			debug("Kerning is disabled for font " << glyph.style.font << '\n');
+			debug("Kerning is disabled for font " << active_glyph.style.font << '\n');
 		}
 
 		auto dst = packing_container.find_space(g->w, g->h, 2);
@@ -272,10 +272,10 @@ rasterize_glyph_atlas(std::filesystem::path directory, struct umap* glyphs,
 
 		SDL_RectToFRect(&dstrect, &rg.position_on_atlas);
 		rg.atlas_tag = atlas_tag;
-		rg.unicode = glyph.unicode;
+		rg.unicode = active_glyph.unicode;
 
-		if(!rasterized_glyphs.contains(glyph)){
-			rasterized_glyphs.emplace(glyph, rg);
+		if(!rasterized_glyphs.contains(active_glyph)){
+			rasterized_glyphs.emplace(active_glyph, rg);
 			debug("(Succesfully rasterized)\n");
 		} else {
 			debug("(Already rasterized)\n");
@@ -509,4 +509,4 @@ glyphtext::refresh_layout(std::unordered_map<glyph, rasterized_glyph, glyph_hash
 
 	this->height = lowest_point;
 }
-https://www.youtube.com/shorts/6XZ-cnhAiWI
+
