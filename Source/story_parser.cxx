@@ -543,7 +543,7 @@ parse_option(
 		fmove_pw(f);
 	}
 
-	fread_glyphtext(f, &o->prompt, *prd, "\n");
+	fread_glyphtext(f, &o->prompt, *prd, s->used_glyphs, "\n");
 	o->prompt.alignment = GLYPHTEXT_ALIGN_CENTER;
 
 	if( !s->tag_map.contains(base) ){
@@ -589,7 +589,7 @@ parse_paragraph(
 		fmove_pw(f);
 	}
 
-	fread_glyphtext(f, &p->text, *prd, "\n\n");
+	fread_glyphtext(f, &p->text, *prd, s->used_glyphs, "\n\n");
 	p->text.alignment = GLYPHTEXT_ALIGN_JUSTIFY;
 
 	if(s->tag_map.contains(name)){
