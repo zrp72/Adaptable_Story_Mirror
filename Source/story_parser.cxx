@@ -618,9 +618,9 @@ parse_story_file(const char* filepath, char* start_chapter){
 		16, /*cap*/ 
 		.5, /*grow_threshold*/ 
 		umap_glyph_hash,
-		free_glyph,
+		glyph_free,
 		free,
-		glyph_equal
+		glyph_compare
 	);
 
 	struct parse_rundata prd;
