@@ -21,8 +21,8 @@ glyph_free(void* g){
 
 int
 glyph_compare(const void* p1, const void* p2){
-	glyph* g1 = static_cast<glyph*>(p1);
-	glyph* g2 = static_cast<glyph*>(p2);
+	const glyph* g1 = static_cast<const glyph*>(p1);
+	const glyph* g2 = static_cast<const glyph*>(p2);
 	if(g1->unicode != g2->unicode){return 1;}
 	if(g1->style.font != g2->style.font){return 1;}
 	if(g1->style.color.r != g2->style.color.r){return 1;}
