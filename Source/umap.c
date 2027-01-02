@@ -146,6 +146,11 @@ baselevel_crt_umap(
 }
 
 int
+umap_size(struct umap*){
+	return umap->hash_count;
+}
+
+int
 default_cmp(const void* p1, const void* p2){
 	return memcmp(p1, p2, sizeof(*p1));
 }

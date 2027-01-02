@@ -20,6 +20,7 @@ void umap_insert(umap*, void* key, void* data);
 void umap_remove(umap*, void* key);
 void* umap_find(umap*, void* key);
 void* umap_at(umap*, int index);
+int umap_size(umap*);
 
 struct umap* baselevel_crt_umap(
 	int cap,
