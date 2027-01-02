@@ -158,7 +158,7 @@ bool packing_grid::use_pixels(int x, int y, int w, int h, int padding){
 //
 //Return an unordered map of glyphs to their rasterized positions and data.
 std::unordered_map<glyph, rasterized_glyph, glyph_hash>
-rasterize_glyph_atlas(std::filesystem::path directory, std::vector<glyph>& glyphs, 
+rasterize_glyph_atlas(std::filesystem::path directory, struct umap* glyphs, 
 	SDL_Renderer* renderer, std::unordered_map<std::string, SDL_Texture*>& container, 
 	std::string atlas_name, int atlas_w, int atlas_h){
 
@@ -179,9 +179,11 @@ rasterize_glyph_atlas(std::filesystem::path directory, std::vector<glyph>& glyph
 	packing_grid packing_container(atlas_w, atlas_h);
 	SDL_Surface* atlas = SDL_CreateSurface(atlas_w, atlas_h, SDL_PIXELFORMAT_RGBA8888);
 
-	int glyph_index = 1; //debug variable
-	for(auto& glyph : glyphs){
-		debug("Printing glyph " << glyph_index++ << ", \"" << (char)glyph.unicode << "\" ");
+	int glyph_index = 0;
+	while(glyph_index < umap->hash_count){
+		glyph* g = static_cast<glyph*>( umap_at(glyphs, glyph_index) );
+		glyph glyph = *g;
+		debug("Printing glyph " << glyph_index << ", \"" << (char)glyph.unicode << "\" ");
 
 		if(!cached_fonts.contains(glyph.style.font)){
 			std::filesystem::path path(glyph.style.font);
@@ -230,7 +232,10 @@ rasterize_glyph_atlas(std::filesystem::path directory, std::vector<glyph>& glyph
 		rg.descent = TTF_GetFontDescent(font);
 		rg.ascent = TTF_GetFontAscent(font);
 		if(TTF_GetFontKerning(font)){
-			for(auto& g : glyphs){
+			int gi = 0;
+			while(glyph_index < umap->hash_count){
+				glyph* gl = static_cast<glyph*>( umap_at(glyphs, gi) );
+				glyph& g = *gl;
 				if(!rg.kerning.contains(g.unicode) && TTF_FontHasGlyph(font, g.unicode)){
 					int kerning;
 					TTF_GetGlyphKerning(font, g.unicode, glyph.unicode, &kerning);
@@ -238,6 +243,7 @@ rasterize_glyph_atlas(std::filesystem::path directory, std::vector<glyph>& glyph
 						rg.kerning.emplace(g.unicode, kerning);
 					}
 				}
+				gi += 1;
 			}
 		}else{
 			debug("Kerning is disabled for font " << glyph.style.font << '\n');
@@ -275,6 +281,7 @@ rasterize_glyph_atlas(std::filesystem::path directory, std::vector<glyph>& glyph
 		} else {
 			debug("(Already rasterized)\n");
 		}
+		glyph_index += 1;
 	}
 	SDL_Texture* a = SDL_CreateTextureFromSurface(renderer, atlas);
 	container.emplace(atlas_tag, a);
