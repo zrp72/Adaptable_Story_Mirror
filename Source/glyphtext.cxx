@@ -179,7 +179,7 @@ rasterize_glyph_atlas(std::filesystem::path directory, struct umap* glyphs,
 	SDL_Surface* atlas = SDL_CreateSurface(atlas_w, atlas_h, SDL_PIXELFORMAT_RGBA8888);
 
 	int glyph_index = 0;
-	while(glyph_index < glyphs->hash_count){
+	while(glyph_index < umap_size(glyphs)){
 		glyph* gp = static_cast<glyph*>( umap_at(glyphs, glyph_index) );
 		glyph& active_glyph = *gp;
 		debug("Printing glyph " << glyph_index << ", \"" << (char)active_glyph.unicode << "\" ");
@@ -232,7 +232,7 @@ rasterize_glyph_atlas(std::filesystem::path directory, struct umap* glyphs,
 		rg.ascent = TTF_GetFontAscent(font);
 		if(TTF_GetFontKerning(font)){
 			int gi = 0;
-			while(glyph_index < glyphs->hash_count){
+			while(glyph_index < umap_size(glyphs)){
 				glyph* gl = static_cast<glyph*>( umap_at(glyphs, gi) );
 				glyph& g = *gl;
 				if(!rg.kerning.contains(g.unicode) && TTF_FontHasGlyph(font, g.unicode)){
