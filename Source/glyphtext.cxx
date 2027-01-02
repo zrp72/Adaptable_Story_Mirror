@@ -179,7 +179,7 @@ rasterize_glyph_atlas(std::filesystem::path directory, struct umap* glyphs,
 	SDL_Surface* atlas = SDL_CreateSurface(atlas_w, atlas_h, SDL_PIXELFORMAT_RGBA8888);
 
 	int glyph_index = 0;
-	while(glyph_index < umap->hash_count){
+	while(glyph_index < glyphs->hash_count){
 		glyph* g = static_cast<glyph*>( umap_at(glyphs, glyph_index) );
 		glyph glyph = *g;
 		debug("Printing glyph " << glyph_index << ", \"" << (char)glyph.unicode << "\" ");
