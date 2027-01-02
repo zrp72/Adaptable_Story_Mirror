@@ -2,6 +2,9 @@
 .PHONY: clean all
 
 obj_files = \
+	Source/utils.o \
+	Source/umap.o \
+	Source/xmem.o \
 	Source/main.o \
 	Source/instruction_loader.o \
 	Source/story_parser.o \
@@ -9,9 +12,7 @@ obj_files = \
 	Source/glyphtext.o \
 	Source/launch.o \
 	Source/progress_story.o \
-	Source/utils.o \
-	Source/umap.o \
-	Source/xmem.o
+
 
 CXXFLAGS = -std=c++20
 CPPFLAGS = \
