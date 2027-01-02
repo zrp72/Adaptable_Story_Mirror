@@ -14,6 +14,7 @@
 
 extern "C" {
 #include "xmem.h"
+#include "umap.h"
 }
 
 #define debug(x) std::cout<<x
