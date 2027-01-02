@@ -2,16 +2,16 @@
 #define debug(x) std::cout << x
 
 size_t 
-umap_glyph_hash(void* glyph, size_t umap_cap){
-	glyph* g = static_cast<glyph*>glyph;
+umap_glyph_hash(void* gp, size_t umap_cap){
+	glyph* g = static_cast<glyph*>(gp);
 	size_t u = g->unicode;
 	size_t r = g->style.color.r << 1;
-	size_t g = g->style.color.g * 5;
+	size_t gr = g->style.color.g * 5;
 	size_t b = g->style.color.b / 30;
 	size_t a = g->style.color.a + 44;
-	size_t bi = g->style.bold + glyph.style.italic * 2;
+	size_t bi = g->style.bold + g->style.italic * 2;
 	size_t s = g->style.size >> 1;
-	return (u + r + g + b + a + bi + s) % umap_cap;
+	return (u + r + gr + b + a + bi + s) % umap_cap;
 }
 
 void
