@@ -74,16 +74,19 @@ rehash_col_sequence(struct umap* umap, void* key, int i){
 void
 umap_insert(struct umap* umap, void* key, void* data){
 
+	int i = umap->hashfunc(key, umap->cap);
+	while(umap->nodes[i] != NULL){
+		if( 0 = umap->key_comp(key, umap->nodes[i]->key) ){
+			fprintf(stderr, "Key already used in umap.\n");
+		}
+		i += 1;
+	}
+	
 	umn* new_node = xmalloc(sizeof(*new_node));
 
 	new_node->key = key;
 	new_node->value = data;
 
-	int i = umap->hashfunc(key, umap->cap);
-	while(umap->nodes[i] != NULL){
-		i += 1;
-	}
-	
 	umap->nodes[i] = new_node;
 }
 
