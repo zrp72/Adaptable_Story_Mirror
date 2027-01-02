@@ -76,7 +76,7 @@ umap_insert(struct umap* umap, void* key, void* data){
 
 	int i = umap->hashfunc(key, umap->cap);
 	while(umap->nodes[i] != NULL){
-		if( 0 = umap->key_comp(key, umap->nodes[i]->key) ){
+		if( 0 == umap->key_comp(key, umap->nodes[i]->key) ){
 			fprintf(stderr, "Key already used in umap.\n");
 		}
 		i += 1;
